@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Hub.hosting</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">Hub.hosting</a>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active" data-section="overview">
+          <span class="icon">📊</span> Overview
+        </a>
+        <a href="#projects" class="nav-item" data-section="projects">
+          <span class="icon">📁</span> Projects
+        </a>
+        <a href="#deploy" class="nav-item" data-section="deploy">
+          <span class="icon">🚀</span> Deploy
+        </a>
+        <a href="#settings" class="nav-item" data-section="settings">
+          <span class="icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="back-link">← Back to Website</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Overview Section -->
+      <section id="overview" class="section active">
+        <header class="page-header">
+          <h1>Overview</h1>
+          <p>Welcome back. Here's what's happening with your projects.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Projects</h3>
+            <p class="stat-number" id="totalProjects">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Active Deployments</h3>
+            <p class="stat-number" id="activeDeployments">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Last Deploy</h3>
+            <p class="stat-number" id="lastDeploy">—</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions">
+            <button class="btn primary" onclick="showSection('deploy')">+ New Deployment</button>
+            <button class="btn secondary" onclick="showSection('projects')">View Projects</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <header class="page-header">
+          <h1>Projects</h1>
+          <button class="btn primary" onclick="showSection('deploy')">+ New Project</button>
+        </header>
+
+        <div class="card">
+          <div id="projectsList" class="projects-list">
+            <p class="empty-state">No projects yet. Create your first project to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deploy Section -->
+      <section id="deploy" class="section">
+        <header class="page-header">
+          <h1>Deploy New Project</h1>
+          <p>Deploy a new website or application.</p>
+        </header>
+
+        <div class="card">
+          <form id="deployForm">
+            <div class="form-group">
+              <label for="projectName">Project Name</label>
+              <input type="text" id="projectName" placeholder="my-awesome-app" required>
+            </div>
+
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType" required>
+                <option value="">Select type</option>
+                <option value="static">Static Website</option>
+                <option value="node">Node.js</option>
+                <option value="python">Python</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="repoUrl">Repository URL (optional)</label>
+              <input type="url" id="repoUrl" placeholder="https://github.com/username/repo">
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea id="notes" rows="3" placeholder="Any additional notes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn primary full">Deploy Project</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings" class="section">
+        <header class="page-header">
+          <h1>Settings</h1>
+        </header>
+
+        <div class="card">
+          <h2>Account</h2>
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="displayName" value="Personal Account">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="userEmail" placeholder="your@email.com">
+          </div>
+          <button class="btn primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+  </html>
